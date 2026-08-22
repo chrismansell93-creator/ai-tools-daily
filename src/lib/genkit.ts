@@ -1,6 +1,12 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
-const genAI = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY || "");
+function getGenAI(): GoogleGenerativeAI {
+  const apiKey = process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    throw new Error("Missing GOOGLE_API_KEY or GEMINI_API_KEY environment variable");
+  }
+  return new GoogleGenerativeAI(apiKey);
+}
 
 /**
  * Generate a concise AI summary of a YouTube video based on its title and description.
@@ -11,6 +17,7 @@ export async function generateSummary(
   channelTitle?: string
 ): Promise<string> {
   try {
+    const genAI = getGenAI();
     const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
     const response = await model.generateContent({
       contents: [
@@ -50,6 +57,7 @@ export async function generateKeywords(
   existingTags?: string[]
 ): Promise<string[]> {
   try {
+    const genAI = getGenAI();
     const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
     const response = await model.generateContent({
       contents: [
@@ -97,6 +105,7 @@ export async function generateShortForm(
   maxLength: number = 280
 ): Promise<string> {
   try {
+    const genAI = getGenAI();
     const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
     const response = await model.generateContent({
       contents: [

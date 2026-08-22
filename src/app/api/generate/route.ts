@@ -16,8 +16,7 @@ function authorized(req: NextRequest): boolean {
   const auth = req.headers.get("authorization") || "";
   const bearer = auth.startsWith("Bearer ") ? auth.slice(7) : "";
   const headerSecret = req.headers.get("x-cron-secret") || "";
-  const querySecret = req.nextUrl.searchParams.get("secret") || "";
-  return bearer === secret || headerSecret === secret || querySecret === secret;
+  return bearer === secret || headerSecret === secret;
 }
 
 export async function POST(req: NextRequest) {
