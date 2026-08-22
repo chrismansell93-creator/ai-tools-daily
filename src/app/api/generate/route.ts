@@ -22,7 +22,7 @@ function authorized(req: NextRequest): boolean {
 export async function POST(req: NextRequest) {
   if (!authorized(req)) {
     return NextResponse.json(
-      { ok: false, error: "Unauthorized. Set CRON_SECRET and pass Authorization: ******" },
+      { ok: false, error: "Unauthorized. Provide CRON_SECRET via Authorization header or x-cron-secret header" },
       { status: 401 },
     );
   }

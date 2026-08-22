@@ -1,11 +1,16 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
+let cachedGenAI: GoogleGenerativeAI | null = null;
+
 function getGenAI(): GoogleGenerativeAI {
+  if (cachedGenAI) return cachedGenAI;
+
   const apiKey = process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new Error("Missing GOOGLE_API_KEY or GEMINI_API_KEY environment variable");
   }
-  return new GoogleGenerativeAI(apiKey);
+  cachedGenAI = new GoogleGenerativeAI(apiKey);
+  return cachedGenAI;
 }
 
 /**
