@@ -13,6 +13,9 @@ export type YouTubeVideo = {
   duration?: string;
   tags?: string[];
   discoveredBy?: string;
+  aiSummary?: string;
+  aiKeywords?: string[];
+  aiGeneratedAt?: string;
 };
 
 type SearchOptions = {

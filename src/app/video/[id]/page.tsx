@@ -65,6 +65,12 @@ export default async function VideoPage({
           </p>
         </div>
         <AdUnit slot="article" className="min-h-[90px]" />
+        {video.aiSummary && (
+          <div className="rounded-xl border border-green-900/30 bg-green-900/10 p-4 text-sm leading-relaxed text-green-300">
+            <p className="text-xs font-semibold uppercase tracking-wide text-green-400 mb-2">AI Summary</p>
+            {video.aiSummary}
+          </div>
+        )}
         <div className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-4 text-sm leading-relaxed text-zinc-300 whitespace-pre-wrap">
           {truncate(video.description, 1200)}
         </div>
