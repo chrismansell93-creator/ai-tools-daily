@@ -99,12 +99,17 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // Determine if we generated new content (not already present)
+    const hasSummaryUpdate = aiSummary && aiSummary !== video.aiSummary;
+    const hasKeywordsUpdate = aiKeywords?.length && JSON.stringify(aiKeywords) !== JSON.stringify(video.aiKeywords);
+    const hasNewContent = hasSummaryUpdate || hasKeywordsUpdate;
+
     // Update video with generated content
     const updatedVideo = {
       ...video,
       aiSummary: aiSummary || video.aiSummary,
       aiKeywords: aiKeywords?.length ? aiKeywords : video.aiKeywords,
-      aiGeneratedAt: new Date().toISOString(),
+      aiGeneratedAt: hasNewContent ? new Date().toISOString() : video.aiGeneratedAt,
     };
 
     await upsertVideos([updatedVideo]);
